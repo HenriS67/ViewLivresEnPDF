@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vieux livres en PDF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="data.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("books");
+
+      // Génération des cartes de livres
+      books.forEach(book => {
+        const card = document.createElement("div");
+        card.className = "book bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition";
+
+        card.innerHTML = `
+          <img src="${book.img}" alt="Couverture" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h2 class="text-lg font-semibold mb-2">${book.titre}</h2>
+            <a href="${book.pdf}" target="_blank" 
+               class="text-blue-600 hover:underline">📖 Lire le PDF</a>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Recherche
+      const search = document.getElementById("search");
+      search.addEventListener("keyup", () => {
+        let value = search.value.toLowerCase();
+        document.querySelectorAll(".book").forEach(book => {
+          book.style.display = book.textContent.toLowerCase().includes(value) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-100 p-6">
+  <h1 class="text-3xl font-bold text-center mb-6">Vieux livres en PDF</h1>
+
+  <!-- Barre de recherche -->
+  <div class="max-w-md mx-auto mb-8">
+    <input type="text" id="search" placeholder="Rechercher un livre..."
+      class="w-full p-3 rounded-lg border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+  </div>
+
+  <!-- Grille des livres -->
+  <div id="books" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+</body>
+</html>
