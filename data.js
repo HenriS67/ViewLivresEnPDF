@@ -5,8 +5,8 @@ const books = [
     img: "covers/1fefe.png"
   },
   {
-    titre: "Livre 2 - Programmation Python",
-    pdf: "livres/livre2.pdf",
+    titre: "Principes de vie spirituelle",
+    pdf: "livres/SJ.pdf",
     img: "covers/livre2.jpg"
   },
 ];
